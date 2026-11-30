@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajer Tugas Kuliah - Pertemuan 6</title>
+</head>
+
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <h1 id="app-title">Manajer Tugas Kuliah</h1>
+        <p id="app-meta" class="subtitle"></p>
+      </div>
+      <span id="task-counter" class="badge">0 Tugas</span>
+    </header>
+
+    <!-- Form Tambah / Edit Tugas -->
+    <section class="card form-section">
+      <h2 id="form-heading">Tambah Tugas Baru</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id" />
+        <div class="form-group">
+          <label for="course-name">Mata Kuliah</label>
+          <input type="text" id="course-name" placeholder="Contoh: Pengembangan Aplikasi Web" required />
+        </div>
+        <div class="form-group">
+          <label for="task-title">Judul Tugas</label>
+          <input type="text" id="task-title" placeholder="Contoh: Membuat CRUD dengan TypeScript & Vite" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-priority">Prioritas</label>
+            <select id="task-priority">
+              <option value="Rendah">Rendah</option>
+              <option value="Sedang" selected>Sedang</option>
+              <option value="Tinggi">Tinggi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-deadline">Tenggat Waktu</label>
+            <input type="date" id="task-deadline" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Simpan Tugas</button>
+          <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Batal Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Daftar Tugas -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Daftar Tugas Kuliah</h2>
+        <select id="filter-status" aria-label="Filter status">
+          <option value="Semua">Semua Status</option>
+          <option value="Belum Selesai">Belum Selesai</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+
+    <!-- Penjelasan Singkat Konsep (Ketentuan Pengumpulan #4) -->
+    <section class="card docs-section">
+      <h2>Dokumentasi Teknis Pengembangan</h2>
+      <div class="docs-grid">
+        <article class="doc-item">
+          <h3>1. Git & GitHub</h3>
+          <p>Digunakan untuk <em>version control</em> dalam melacak perubahan kode secara bertahap (commit), isolasi
+            fitur melalui <em>branching</em>, kolaborasi/review lewat <em>Pull Request</em>, serta penyelesaian
+            <em>merge conflict</em>.</p>
+        </article>
+        <article class="doc-item">
+          <h3>2. npm & Package Management</h3>
+          <p><strong>npm</strong> mengelola pustaka proyek melalui <code>package.json</code>. <code>dependencies</code>
+            menyimpan paket yang dibutuhkan saat aplikasi berjalan, sedangkan <code>devDependencies</code> (seperti
+            TypeScript dan Vite) hanya dipakai saat pengembangan. Versi paket mengikuti <em>Semantic Versioning</em>
+            (<code>MAJOR.MINOR.PATCH</code>).</p>
+        </article>
+        <article class="doc-item">
+          <h3>3. TypeScript & Transpiler</h3>
+          <p>Menambahkan sistem <em>static typing</em> di atas JavaScript untuk mencegah bug sejak tahap penulisan kode.
+            Karena browser hanya membaca JavaScript standar, <strong>compiler/transpiler</strong> (<code>tsc</code> /
+            <code>esbuild</code>) bertugas menerjemahkan sintaks TypeScript menjadi JavaScript murni.</p>
+        </article>
+        <article class="doc-item">
+          <h3>4. Vite & Bundler</h3>
+          <p><strong>Vite</strong> bertindak sebagai <em>build tool</em> modern. Saat development, Vite memanfaatkan
+            native ES Modules agar server berjalan instan. Saat proses <code>npm run build</code>,
+            <strong>bundler</strong> (Rollup) menggabungkan, mengoptimasi, dan meminifikasi seluruh file TS/CSS menjadi
+            aset statis siap produksi di folder <code>dist/</code>.</p>
+        </article>
+        <article class="doc-item full-width">
+          <h3>5. Environment Variables</h3>
+          <p>File <code>.env</code> menyimpan konfigurasi spesifik lingkungan (seperti judul dan versi aplikasi dengan
+            prefix <code>VITE_</code>) agar terpisah dari kode sumber. File <code>.env</code> dimasukkan ke
+            <code>.gitignore</code> demi keamanan agar kredensial rahasia tidak bocor ke GitHub, sementara
+            <code>.env.example</code> dibagikan sebagai template variabel yang dibutuhkan.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
