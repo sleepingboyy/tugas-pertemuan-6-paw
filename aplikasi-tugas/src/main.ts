@@ -94,7 +94,7 @@ const taskListEl = document.getElementById('task-list') as HTMLUListElement;
 
 // Render konfigurasi dari Environment Variables
 appTitleEl.textContent = APP_TITLE;
-appMetaEl.textContent = `Versi ${APP_VERSION} • Dibuat oleh ${AUTHOR_NAME}`;
+appMetaEl.textContent = `v${APP_VERSION} - Pengelola Tugas (${AUTHOR_NAME})`;
 
 function renderTasks(): void {
   const filteredTasks: CourseTask[] = tasks.filter((task) => {
